@@ -133,6 +133,17 @@ const ProductSection = () => {
                                             <span className="font-heading text-2xl text-primary lining-nums">{priceFormatter.format(product.unitAmount / 100)}</span>
                                             <span className="font-body text-sm text-ink-muted">{product.weight}</span>
                                         </div>
+                                        {product.volumePrices.length > 0 && (
+                                            <div>
+                                                <p className="text-[10px] uppercase tracking-wider text-ink-muted mb-1">{t.products.volume_title}</p>
+                                                {product.volumePrices.map((tier) => (
+                                                    <p key={tier.minQuantity} className="font-body text-xs text-ink-soft lining-nums">
+                                                        {t.products.volume_tier.replace('{quantity}', String(tier.minQuantity))} ·{' '}
+                                                        {t.products.per_unit.replace('{price}', priceFormatter.format(tier.unitAmount / 100))}
+                                                    </p>
+                                                ))}
+                                            </div>
+                                        )}
                                         <button
                                             type="button"
                                             onClick={() => {

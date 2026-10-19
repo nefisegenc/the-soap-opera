@@ -32,7 +32,10 @@
         "batch": "N. lotto",
         "responsible_person": "Persona responsabile",
         "shelf_life": "Durata",
-        "add_to_cart": "Aggiungi al carrello"
+        "add_to_cart": "Aggiungi al carrello",
+        "volume_title": "Sconto quantità",
+        "volume_tier": "Da {quantity} pezzi",
+        "per_unit": "{price} l'uno"
     },
     "cart": {
         "title": "Il tuo carrello",
@@ -51,6 +54,7 @@
         "shipping_standard": "Spedizione standard",
         "total": "Totale",
         "free_shipping_hint": "Aggiungi altri {amount} per la spedizione gratuita.",
+        "volume_hint": "Aggiungine altri {count} e paghi {price} l'uno.",
         "checkout": "Procedi al pagamento",
         "redirecting": "Reindirizzamento…",
         "error": "Non è stato possibile aprire la pagina di pagamento. Riprova.",

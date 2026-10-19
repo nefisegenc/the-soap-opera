@@ -32,7 +32,10 @@
         "batch": "N.º de lote",
         "responsible_person": "Persona responsable",
         "shelf_life": "Vida útil",
-        "add_to_cart": "Añadir al carrito"
+        "add_to_cart": "Añadir al carrito",
+        "volume_title": "Descuento por cantidad",
+        "volume_tier": "Desde {quantity} unidades",
+        "per_unit": "{price} la unidad"
     },
     "cart": {
         "title": "Tu carrito",
@@ -51,6 +54,7 @@
         "shipping_standard": "Envío estándar",
         "total": "Total",
         "free_shipping_hint": "Añade {amount} más para el envío gratuito.",
+        "volume_hint": "Añade {count} más y paga {price} la unidad.",
         "checkout": "Finalizar compra",
         "redirecting": "Redirigiendo…",
         "error": "No hemos podido abrir la página de pago. Inténtalo de nuevo.",

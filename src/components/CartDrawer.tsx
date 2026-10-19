@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ChevronDown, Lock, Minus, Plus, X } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useLanguage, type Language } from '@/context/LanguageContext';
-import { MAX_QUANTITY, getProduct } from '@/lib/products';
+import { MAX_QUANTITY, getNextVolumePrice, getProduct, getUnitAmount } from '@/lib/products';
 import {
     FREE_SHIPPING_THRESHOLD,
     SHIPPING_COUNTRIES,
@@ -131,6 +131,8 @@ const CartDrawer = () => {
                             {items.map((item) => {
                                 const product = getProduct(item.id);
                                 if (!product) return null;
+                                const unitAmount = getUnitAmount(product, item.quantity);
+                                const nextTier = getNextVolumePrice(product, item.quantity);
                                 return (
                                     <li key={item.id} className="flex gap-4 py-5">
                                         <div className="relative w-20 h-24 rounded-xl overflow-hidden shrink-0">
@@ -140,9 +142,11 @@ const CartDrawer = () => {
                                             <div className="flex justify-between gap-4">
                                                 <div>
                                                     <p className="font-heading text-lg text-primary">{product.name}</p>
-                                                    <p className="font-body text-sm text-ink-muted">{product.weight}</p>
+                                                    <p className="font-body text-sm text-ink-muted lining-nums">
+                                                        {product.weight} · {t.products.per_unit.replace('{price}', formatPrice(unitAmount))}
+                                                    </p>
                                                 </div>
-                                                <p className="font-heading text-primary lining-nums">{formatPrice(product.unitAmount * item.quantity)}</p>
+                                                <p className="font-heading text-primary lining-nums">{formatPrice(unitAmount * item.quantity)}</p>
                                             </div>
                                             <div className="mt-auto flex items-center justify-between">
                                                 <div className="flex items-center border border-olive/30 rounded-full">
@@ -173,6 +177,13 @@ const CartDrawer = () => {
                                                     {t.cart.remove}
                                                 </button>
                                             </div>
+                                            {nextTier && (
+                                                <p className="mt-2 font-body text-xs text-olive-deep lining-nums">
+                                                    {t.cart.volume_hint
+                                                        .replace('{count}', String(nextTier.minQuantity - item.quantity))
+                                                        .replace('{price}', formatPrice(nextTier.unitAmount))}
+                                                </p>
+                                            )}
                                         </div>
                                     </li>
                                 );

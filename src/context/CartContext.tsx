@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, ReactNode } from 'react';
-import { MAX_QUANTITY, getProduct } from '@/lib/products';
+import { MAX_QUANTITY, getProduct, getUnitAmount } from '@/lib/products';
 
 export type CartItem = { id: string; quantity: number };
 
@@ -104,7 +104,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     };
 
     const count = items.reduce((sum, item) => sum + item.quantity, 0);
-    const subtotal = items.reduce((sum, item) => sum + (getProduct(item.id)?.unitAmount ?? 0) * item.quantity, 0);
+    const subtotal = items.reduce((sum, item) => {
+        const product = getProduct(item.id);
+        return product ? sum + getUnitAmount(product, item.quantity) * item.quantity : sum;
+    }, 0);
 
     return (
         <CartContext.Provider value={{ items, count, subtotal, isOpen, openCart, closeCart, addItem, setQuantity, removeItem, clearCart }}>

@@ -32,7 +32,10 @@
         "batch": "Parti No",
         "responsible_person": "Sorumlu Kişi",
         "shelf_life": "Kullanım Ömrü",
-        "add_to_cart": "Sepete Ekle"
+        "add_to_cart": "Sepete Ekle",
+        "volume_title": "Çoklu alım indirimi",
+        "volume_tier": "{quantity} adet ve üzeri",
+        "per_unit": "tanesi {price}"
     },
     "cart": {
         "title": "Sepetiniz",
@@ -51,6 +54,7 @@
         "shipping_standard": "Standart kargo",
         "total": "Toplam",
         "free_shipping_hint": "Ücretsiz kargo için {amount} daha ekleyin.",
+        "volume_hint": "{count} adet daha ekleyin, tanesi {price} olsun.",
         "checkout": "Ödemeye Geç",
         "redirecting": "Yönlendiriliyor…",
         "error": "Ödeme sayfası açılamadı. Lütfen tekrar deneyin.",

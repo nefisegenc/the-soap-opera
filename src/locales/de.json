@@ -32,7 +32,10 @@
         "batch": "Chargennummer",
         "responsible_person": "Verantwortliche Person",
         "shelf_life": "Haltbarkeit",
-        "add_to_cart": "In den Warenkorb"
+        "add_to_cart": "In den Warenkorb",
+        "volume_title": "Mengenrabatt",
+        "volume_tier": "Ab {quantity} Stück",
+        "per_unit": "{price} pro Stück"
     },
     "cart": {
         "title": "Ihr Warenkorb",
@@ -51,6 +54,7 @@
         "shipping_standard": "Standardversand",
         "total": "Gesamt",
         "free_shipping_hint": "Noch {amount} bis zum kostenlosen Versand.",
+        "volume_hint": "Noch {count} hinzufügen und nur {price} pro Stück zahlen.",
         "checkout": "Zur Kasse",
         "redirecting": "Weiterleitung…",
         "error": "Die Zahlungsseite konnte nicht geöffnet werden. Bitte versuchen Sie es erneut.",

@@ -32,7 +32,10 @@
         "batch": "N° de lot",
         "responsible_person": "Personne responsable",
         "shelf_life": "Durée de conservation",
-        "add_to_cart": "Ajouter au panier"
+        "add_to_cart": "Ajouter au panier",
+        "volume_title": "Prix dégressifs",
+        "volume_tier": "À partir de {quantity}",
+        "per_unit": "{price} l'unité"
     },
     "cart": {
         "title": "Votre panier",
@@ -51,6 +54,7 @@
         "shipping_standard": "Livraison standard",
         "total": "Total",
         "free_shipping_hint": "Plus que {amount} pour la livraison offerte.",
+        "volume_hint": "Ajoutez-en {count} de plus et payez {price} l'unité.",
         "checkout": "Passer au paiement",
         "redirecting": "Redirection…",
         "error": "Impossible d'ouvrir la page de paiement. Veuillez réessayer.",

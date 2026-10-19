@@ -32,7 +32,10 @@
         "batch": "Batchnummer",
         "responsible_person": "Verantwoordelijke persoon",
         "shelf_life": "Houdbaarheid",
-        "add_to_cart": "In winkelmand"
+        "add_to_cart": "In winkelmand",
+        "volume_title": "Staffelkorting",
+        "volume_tier": "Vanaf {quantity} stuks",
+        "per_unit": "{price} per stuk"
     },
     "cart": {
         "title": "Je winkelmand",
@@ -51,6 +54,7 @@
         "shipping_standard": "Standaardverzending",
         "total": "Totaal",
         "free_shipping_hint": "Nog {amount} tot gratis verzending.",
+        "volume_hint": "Voeg er nog {count} toe en betaal {price} per stuk.",
         "checkout": "Afrekenen",
         "redirecting": "Doorsturen…",
         "error": "We konden de betaalpagina niet openen. Probeer het opnieuw.",

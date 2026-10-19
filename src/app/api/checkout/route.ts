@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import { CURRENCY, MAX_QUANTITY, getProduct } from '@/lib/products';
+import { CURRENCY, MAX_QUANTITY, getProduct, getUnitAmount } from '@/lib/products';
 import { getShippingCost, isShippingCountry } from '@/lib/shipping';
 import * as translations from '@/locales';
 
@@ -45,12 +45,13 @@ export async function POST(request: Request) {
         if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY) {
             return NextResponse.json({ error: 'Invalid cart' }, { status: 400 });
         }
-        subtotal += product.unitAmount * quantity;
+        const unitAmount = getUnitAmount(product, quantity);
+        subtotal += unitAmount * quantity;
         lineItems.push({
             quantity,
             price_data: {
                 currency: CURRENCY,
-                unit_amount: product.unitAmount,
+                unit_amount: unitAmount,
                 product_data: {
                     name: product.name,
                     description: product.weight,

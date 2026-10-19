@@ -32,7 +32,10 @@
         "batch": "Batch No",
         "responsible_person": "Responsible Person",
         "shelf_life": "Shelf Life",
-        "add_to_cart": "Add to Cart"
+        "add_to_cart": "Add to Cart",
+        "volume_title": "Multi-buy",
+        "volume_tier": "{quantity} or more",
+        "per_unit": "{price} each"
     },
     "cart": {
         "title": "Your Cart",
@@ -51,6 +54,7 @@
         "shipping_standard": "Standard shipping",
         "total": "Total",
         "free_shipping_hint": "Add {amount} more for free shipping.",
+        "volume_hint": "Add {count} more and pay {price} each.",
         "checkout": "Checkout",
         "redirecting": "Redirecting…",
         "error": "We couldn't open the checkout. Please try again.",
