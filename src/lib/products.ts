@@ -14,7 +14,7 @@ export const MAX_QUANTITY = 10;
 export const QUIET_RITUAL: Product = {
     id: 'quiet-ritual',
     name: 'Quiet Ritual',
-    unitAmount: 695,
+    unitAmount: 895,
     weight: '150 g',
     images: [
         '/assets/quiet-ritual-1.jpg',

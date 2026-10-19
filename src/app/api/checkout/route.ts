@@ -1,21 +1,16 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { CURRENCY, MAX_QUANTITY, getProduct } from '@/lib/products';
-
-type AllowedCountry = Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry;
+import { getShippingCost, isShippingCountry } from '@/lib/shipping';
+import * as translations from '@/locales';
 
 // Site languages; Stripe Checkout opens in the same language
-const CHECKOUT_LOCALES: Stripe.Checkout.SessionCreateParams.Locale[] = ['tr', 'en', 'nl', 'de', 'fr', 'es', 'it'];
-
-// EU member states + Türkiye
-const SHIPPING_COUNTRIES: AllowedCountry[] = [
-    'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
-    'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'TR',
-];
+const CHECKOUT_LOCALES = ['tr', 'en', 'nl', 'de', 'fr', 'es', 'it'] as const;
 
 type CheckoutRequest = {
     items?: { id?: unknown; quantity?: unknown }[];
     locale?: unknown;
+    country?: unknown;
 };
 
 export async function POST(request: Request) {
@@ -31,7 +26,16 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
     }
 
+    // The cart picks the destination up front so the shipping fee shown there is the one charged
+    if (!isShippingCountry(body.country)) {
+        return NextResponse.json({ error: 'Invalid country' }, { status: 400 });
+    }
+    const country = body.country;
+    const locale = CHECKOUT_LOCALES.find((code) => code === body.locale);
+    const t = translations[locale ?? 'en'];
+
     const origin = new URL(request.url).origin;
+    let subtotal = 0;
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
 
     // Prices always come from the catalog, never from the request
@@ -41,6 +45,7 @@ export async function POST(request: Request) {
         if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY) {
             return NextResponse.json({ error: 'Invalid cart' }, { status: 400 });
         }
+        subtotal += product.unitAmount * quantity;
         lineItems.push({
             quantity,
             price_data: {
@@ -59,20 +64,24 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'Cart is empty' }, { status: 400 });
     }
 
-    // Shipping rates are created in the Stripe Dashboard and listed here as comma-separated IDs (shr_...)
-    const shippingRates = (process.env.STRIPE_SHIPPING_RATE_IDS ?? '')
-        .split(',')
-        .map((id) => id.trim())
-        .filter(Boolean);
+    const shippingCost = getShippingCost(country, subtotal);
 
     try {
         const stripe = new Stripe(secretKey);
         const session = await stripe.checkout.sessions.create({
             mode: 'payment',
             line_items: lineItems,
-            locale: CHECKOUT_LOCALES.find((code) => code === body.locale) ?? 'auto',
-            shipping_address_collection: { allowed_countries: SHIPPING_COUNTRIES },
-            ...(shippingRates.length > 0 && { shipping_options: shippingRates.map((id) => ({ shipping_rate: id })) }),
+            locale: locale ?? 'auto',
+            shipping_address_collection: { allowed_countries: [country] },
+            shipping_options: [
+                {
+                    shipping_rate_data: {
+                        type: 'fixed_amount',
+                        fixed_amount: { amount: shippingCost, currency: CURRENCY },
+                        display_name: shippingCost === 0 ? t.cart.shipping_free : t.cart.shipping_standard,
+                    },
+                },
+            ],
             phone_number_collection: { enabled: true },
             success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${origin}/#products`,

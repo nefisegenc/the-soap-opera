@@ -3,19 +3,44 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Lock, Minus, Plus, X } from 'lucide-react';
+import { ChevronDown, Lock, Minus, Plus, X } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage, type Language } from '@/context/LanguageContext';
 import { MAX_QUANTITY, getProduct } from '@/lib/products';
+import {
+    FREE_SHIPPING_THRESHOLD,
+    SHIPPING_COUNTRIES,
+    getShippingCost,
+    type ShippingCountry,
+} from '@/lib/shipping';
+
+// Until the visitor picks a country, guess it from the site language
+const DEFAULT_COUNTRY: Record<Language, ShippingCountry> = {
+    tr: 'TR',
+    en: 'NL',
+    nl: 'NL',
+    de: 'DE',
+    fr: 'FR',
+    es: 'ES',
+    it: 'IT',
+};
 
 const CartDrawer = () => {
     const { items, subtotal, isOpen, closeCart, setQuantity, removeItem } = useCart();
     const { language, t } = useLanguage();
     const [status, setStatus] = useState<'idle' | 'loading' | 'error' | 'unavailable'>('idle');
+    const [selectedCountry, setSelectedCountry] = useState<ShippingCountry | null>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
 
     const priceFormatter = new Intl.NumberFormat(language, { style: 'currency', currency: 'EUR' });
     const formatPrice = (cents: number) => priceFormatter.format(cents / 100);
+
+    const country = selectedCountry ?? DEFAULT_COUNTRY[language];
+    const shippingCost = getShippingCost(country, subtotal);
+    const regionNames = new Intl.DisplayNames(language, { type: 'region' });
+    const countryOptions = SHIPPING_COUNTRIES.map((code) => ({ code, name: regionNames.of(code) ?? code })).sort((a, b) =>
+        a.name.localeCompare(b.name, language),
+    );
 
     useEffect(() => {
         if (!isOpen) return;
@@ -46,7 +71,7 @@ const CartDrawer = () => {
             const response = await fetch('/api/checkout', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ items, locale: language }),
+                body: JSON.stringify({ items, locale: language, country }),
             });
             // 503: payments are not configured yet (no Stripe key), retrying won't help
             if (response.status === 503) {
@@ -155,11 +180,43 @@ const CartDrawer = () => {
                         </ul>
 
                         <div className="px-6 py-6 border-t border-olive/20 space-y-4">
-                            <div className="flex justify-between items-baseline">
-                                <span className="text-xs uppercase tracking-[0.2em] text-olive-deep">{t.cart.subtotal}</span>
-                                <span className="font-heading text-2xl text-primary lining-nums">{formatPrice(subtotal)}</span>
+                            <div className="space-y-2 font-body text-sm text-ink-soft">
+                                <div className="flex justify-between items-center gap-4">
+                                    <label htmlFor="cart-country">{t.cart.country}</label>
+                                    <div className="relative">
+                                        <select
+                                            id="cart-country"
+                                            value={country}
+                                            onChange={(event) => setSelectedCountry(event.target.value as ShippingCountry)}
+                                            className="appearance-none bg-transparent pr-5 text-right text-primary cursor-pointer focus:outline-none focus-visible:underline underline-offset-4"
+                                        >
+                                            {countryOptions.map(({ code, name }) => (
+                                                <option key={code} value={code}>
+                                                    {name}
+                                                </option>
+                                            ))}
+                                        </select>
+                                        <ChevronDown className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-primary" />
+                                    </div>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span>{t.cart.subtotal}</span>
+                                    <span className="text-primary lining-nums">{formatPrice(subtotal)}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span>{t.cart.shipping}</span>
+                                    <span className="text-primary lining-nums">{shippingCost === 0 ? t.cart.free : formatPrice(shippingCost)}</span>
+                                </div>
+                                {shippingCost > 0 && (
+                                    <p className="text-xs text-ink-muted">
+                                        {t.cart.free_shipping_hint.replace('{amount}', formatPrice(FREE_SHIPPING_THRESHOLD - subtotal))}
+                                    </p>
+                                )}
                             </div>
-                            <p className="font-body text-xs text-ink-muted">{t.cart.shipping_note}</p>
+                            <div className="flex justify-between items-baseline pt-4 border-t border-olive/15">
+                                <span className="text-xs uppercase tracking-[0.2em] text-olive-deep">{t.cart.total}</span>
+                                <span className="font-heading text-2xl text-primary lining-nums">{formatPrice(subtotal + shippingCost)}</span>
+                            </div>
                             <button
                                 type="button"
                                 onClick={handleCheckout}
