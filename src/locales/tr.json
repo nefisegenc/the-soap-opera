@@ -3,7 +3,10 @@
         "products": "Ürünler",
         "about": "Hakkımızda",
         "contact": "İletişim",
-        "language": "Dil"
+        "blog": "Blog",
+        "language": "Dil",
+        "menu_open": "Menüyü aç",
+        "menu_close": "Menüyü kapat"
     },
     "hero": {
         "tagline": "%100 Doğal · Vegan · El Yapımı",
@@ -65,6 +68,17 @@
         "success_title": "Teşekkürler!",
         "success_text": "Siparişiniz alındı. Özenle hazırlayıp en kısa sürede size ulaştıracağız.",
         "back_home": "Ana Sayfaya Dön"
+    },
+    "blog": {
+        "subtitle": "Günlük",
+        "title": "Sade Yaşam Notları",
+        "description": "Zeytinyağlı sabun geleneği, küçük ritüeller ve iz bırakmadan yaşamak üzerine yazılar.",
+        "reading_time": "{minutes} dk okuma",
+        "back": "Tüm yazılar",
+        "read": "Yazıyı oku",
+        "previous": "Önceki yazılar",
+        "next": "Sonraki yazılar",
+        "more_posts": "Diğer yazılar"
     },
     "sustainability": {
         "section_subtitle": "Sorumluluğumuz",
@@ -159,6 +173,7 @@
         "about": "Hakkımızda",
         "sustainability": "Sürdürülebilirlik",
         "ritual": "Ritüel",
+        "blog": "Blog",
         "contact": "İletişim",
         "privacy": "Gizlilik Politikası",
         "cookies": "Çerez Politikası",

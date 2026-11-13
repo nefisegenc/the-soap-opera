@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The journal lives on the home page; posts stay at /blog/[slug]
+  async redirects() {
+    return [{ source: "/blog", destination: "/#blog", permanent: false }];
+  },
 };
 
 export default nextConfig;

@@ -3,7 +3,10 @@
         "products": "Productos",
         "about": "Sobre nosotros",
         "contact": "Contacto",
-        "language": "Idioma"
+        "blog": "Blog",
+        "language": "Idioma",
+        "menu_open": "Abrir menú",
+        "menu_close": "Cerrar menú"
     },
     "hero": {
         "tagline": "100 % natural · Vegano · Hecho a mano",
@@ -65,6 +68,17 @@
         "success_title": "¡Gracias!",
         "success_text": "Tu pedido se ha realizado. Lo prepararemos con cariño y te lo enviaremos muy pronto.",
         "back_home": "Volver al inicio"
+    },
+    "blog": {
+        "subtitle": "Diario",
+        "title": "Notas sobre la vida sencilla",
+        "description": "Historias sobre la tradición del jabón de aceite de oliva, los pequeños rituales y una vida que no deja huella.",
+        "reading_time": "{minutes} min de lectura",
+        "back": "Todas las entradas",
+        "read": "Leer la historia",
+        "previous": "Entradas anteriores",
+        "next": "Entradas siguientes",
+        "more_posts": "Más del diario"
     },
     "sustainability": {
         "section_subtitle": "Nuestra responsabilidad",
@@ -159,6 +173,7 @@
         "about": "Sobre nosotros",
         "sustainability": "Sostenibilidad",
         "ritual": "Ritual",
+        "blog": "Blog",
         "contact": "Contacto",
         "privacy": "Política de privacidad",
         "cookies": "Política de cookies",

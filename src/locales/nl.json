@@ -3,7 +3,10 @@
         "products": "Producten",
         "about": "Over ons",
         "contact": "Contact",
-        "language": "Taal"
+        "blog": "Blog",
+        "language": "Taal",
+        "menu_open": "Menu openen",
+        "menu_close": "Menu sluiten"
     },
     "hero": {
         "tagline": "100% natuurlijk · Vegan · Handgemaakt",
@@ -65,6 +68,17 @@
         "success_title": "Dank je wel!",
         "success_text": "Je bestelling is geplaatst. We maken hem met zorg klaar en sturen hem zo snel mogelijk naar je toe.",
         "back_home": "Terug naar home"
+    },
+    "blog": {
+        "subtitle": "Journal",
+        "title": "Notities over eenvoudig leven",
+        "description": "Verhalen over de traditie van olijfoliezeep, kleine rituelen en leven zonder sporen na te laten.",
+        "reading_time": "{minutes} min lezen",
+        "back": "Alle verhalen",
+        "read": "Lees het verhaal",
+        "previous": "Vorige verhalen",
+        "next": "Volgende verhalen",
+        "more_posts": "Meer uit het journal"
     },
     "sustainability": {
         "section_subtitle": "Onze verantwoordelijkheid",
@@ -159,6 +173,7 @@
         "about": "Over ons",
         "sustainability": "Duurzaamheid",
         "ritual": "Ritueel",
+        "blog": "Blog",
         "contact": "Contact",
         "privacy": "Privacybeleid",
         "cookies": "Cookiebeleid",

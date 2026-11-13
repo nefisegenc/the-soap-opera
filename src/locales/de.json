@@ -3,7 +3,10 @@
         "products": "Produkte",
         "about": "Über uns",
         "contact": "Kontakt",
-        "language": "Sprache"
+        "blog": "Blog",
+        "language": "Sprache",
+        "menu_open": "Menü öffnen",
+        "menu_close": "Menü schließen"
     },
     "hero": {
         "tagline": "100 % natürlich · Vegan · Handgemacht",
@@ -65,6 +68,17 @@
         "success_title": "Vielen Dank!",
         "success_text": "Ihre Bestellung ist eingegangen. Wir bereiten sie mit Sorgfalt vor und senden sie Ihnen so bald wie möglich zu.",
         "back_home": "Zur Startseite"
+    },
+    "blog": {
+        "subtitle": "Journal",
+        "title": "Notizen über das einfache Leben",
+        "description": "Geschichten über die Tradition der Olivenölseife, kleine Rituale und ein Leben, das keine Spuren hinterlässt.",
+        "reading_time": "{minutes} Min. Lesezeit",
+        "back": "Alle Beiträge",
+        "read": "Weiterlesen",
+        "previous": "Vorherige Beiträge",
+        "next": "Nächste Beiträge",
+        "more_posts": "Mehr aus dem Journal"
     },
     "sustainability": {
         "section_subtitle": "Unsere Verantwortung",
@@ -159,6 +173,7 @@
         "about": "Über uns",
         "sustainability": "Nachhaltigkeit",
         "ritual": "Ritual",
+        "blog": "Blog",
         "contact": "Kontakt",
         "privacy": "Datenschutzerklärung",
         "cookies": "Cookie-Richtlinie",

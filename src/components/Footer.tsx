@@ -28,6 +28,7 @@ const Footer = () => {
                             <li><Link href="/#about" className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.about}</Link></li>
                             <li><Link href="/#sustainability" className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.sustainability}</Link></li>
                             <li><Link href="/#ritual" className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.ritual}</Link></li>
+                            <li><Link href="/#blog" className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.blog}</Link></li>
                         </ul>
                     </div>
 

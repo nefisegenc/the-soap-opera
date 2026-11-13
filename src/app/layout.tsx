@@ -23,6 +23,8 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
+  // Resolves relative share images (e.g. blog covers) to absolute URLs
+  metadataBase: new URL('https://thesoapopera.co'),
   title: 'The Soap Opera',
   description: 'Premium handcrafted soaps for the modern soul.',
   icons: {

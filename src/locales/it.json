@@ -3,7 +3,10 @@
         "products": "Prodotti",
         "about": "Chi siamo",
         "contact": "Contatti",
-        "language": "Lingua"
+        "blog": "Blog",
+        "language": "Lingua",
+        "menu_open": "Apri menu",
+        "menu_close": "Chiudi menu"
     },
     "hero": {
         "tagline": "100% naturale · Vegano · Fatto a mano",
@@ -65,6 +68,17 @@
         "success_title": "Grazie!",
         "success_text": "Il tuo ordine è stato ricevuto. Lo prepareremo con cura e te lo spediremo al più presto.",
         "back_home": "Torna alla home"
+    },
+    "blog": {
+        "subtitle": "Diario",
+        "title": "Note sulla vita semplice",
+        "description": "Storie sulla tradizione del sapone all’olio d’oliva, sui piccoli rituali e su una vita che non lascia tracce.",
+        "reading_time": "{minutes} min di lettura",
+        "back": "Tutti gli articoli",
+        "read": "Leggi la storia",
+        "previous": "Articoli precedenti",
+        "next": "Articoli successivi",
+        "more_posts": "Altro dal diario"
     },
     "sustainability": {
         "section_subtitle": "La nostra responsabilità",
@@ -159,6 +173,7 @@
         "about": "Chi siamo",
         "sustainability": "Sostenibilità",
         "ritual": "Rituale",
+        "blog": "Blog",
         "contact": "Contatti",
         "privacy": "Informativa sulla privacy",
         "cookies": "Cookie policy",

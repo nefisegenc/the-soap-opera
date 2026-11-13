@@ -3,7 +3,10 @@
         "products": "Products",
         "about": "About Us",
         "contact": "Contact",
-        "language": "Language"
+        "blog": "Blog",
+        "language": "Language",
+        "menu_open": "Open menu",
+        "menu_close": "Close menu"
     },
     "hero": {
         "tagline": "100% Natural · Vegan · Handmade",
@@ -65,6 +68,17 @@
         "success_title": "Thank you!",
         "success_text": "Your order has been placed. We'll carefully prepare it and send it your way soon.",
         "back_home": "Back to Home"
+    },
+    "blog": {
+        "subtitle": "Journal",
+        "title": "Notes on Simple Living",
+        "description": "Stories about the olive oil soap tradition, small rituals and living without leaving a trace.",
+        "reading_time": "{minutes} min read",
+        "back": "All posts",
+        "read": "Read the story",
+        "previous": "Previous posts",
+        "next": "Next posts",
+        "more_posts": "More from the journal"
     },
     "sustainability": {
         "section_subtitle": "Our Responsibility",
@@ -159,6 +173,7 @@
         "about": "About Us",
         "sustainability": "Sustainability",
         "ritual": "Ritual",
+        "blog": "Blog",
         "contact": "Contact",
         "privacy": "Privacy Policy",
         "cookies": "Cookie Policy",

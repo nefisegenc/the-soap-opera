@@ -3,7 +3,10 @@
         "products": "Produits",
         "about": "À propos",
         "contact": "Contact",
-        "language": "Langue"
+        "blog": "Blog",
+        "language": "Langue",
+        "menu_open": "Ouvrir le menu",
+        "menu_close": "Fermer le menu"
     },
     "hero": {
         "tagline": "100 % naturel · Vegan · Fait main",
@@ -65,6 +68,17 @@
         "success_title": "Merci !",
         "success_text": "Votre commande a bien été enregistrée. Nous la préparons avec soin et vous l'envoyons très bientôt.",
         "back_home": "Retour à l'accueil"
+    },
+    "blog": {
+        "subtitle": "Journal",
+        "title": "Notes sur la vie simple",
+        "description": "Des histoires sur la tradition du savon à l’huile d’olive, les petits rituels et une vie qui ne laisse pas de trace.",
+        "reading_time": "{minutes} min de lecture",
+        "back": "Tous les articles",
+        "read": "Lire l’article",
+        "previous": "Articles précédents",
+        "next": "Articles suivants",
+        "more_posts": "Plus d’articles"
     },
     "sustainability": {
         "section_subtitle": "Notre responsabilité",
@@ -159,6 +173,7 @@
         "about": "À propos",
         "sustainability": "Durabilité",
         "ritual": "Rituel",
+        "blog": "Blog",
         "contact": "Contact",
         "privacy": "Politique de confidentialité",
         "cookies": "Politique relative aux cookies",
