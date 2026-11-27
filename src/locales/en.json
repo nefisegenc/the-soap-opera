@@ -56,6 +56,7 @@
         "shipping_free": "Free shipping",
         "shipping_standard": "Standard shipping",
         "total": "Total",
+        "discount_hint": "Have a discount code? You can add it on the next page.",
         "free_shipping_hint": "Add {amount} more for free shipping.",
         "volume_hint": "Add {count} more and pay {price} each.",
         "checkout": "Checkout",

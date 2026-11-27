@@ -56,6 +56,7 @@
         "shipping_free": "Envío gratuito",
         "shipping_standard": "Envío estándar",
         "total": "Total",
+        "discount_hint": "¿Tienes un código de descuento? Podrás añadirlo en la página siguiente.",
         "free_shipping_hint": "Añade {amount} más para el envío gratuito.",
         "volume_hint": "Añade {count} más y paga {price} la unidad.",
         "checkout": "Finalizar compra",

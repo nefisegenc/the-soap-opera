@@ -56,6 +56,7 @@
         "shipping_free": "Livraison offerte",
         "shipping_standard": "Livraison standard",
         "total": "Total",
+        "discount_hint": "Vous avez un code promo ? Vous pourrez le saisir à la page suivante.",
         "free_shipping_hint": "Plus que {amount} pour la livraison offerte.",
         "volume_hint": "Ajoutez-en {count} de plus et payez {price} l'unité.",
         "checkout": "Passer au paiement",

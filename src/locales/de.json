@@ -56,6 +56,7 @@
         "shipping_free": "Kostenloser Versand",
         "shipping_standard": "Standardversand",
         "total": "Gesamt",
+        "discount_hint": "Sie haben einen Rabattcode? Diesen können Sie auf der nächsten Seite eingeben.",
         "free_shipping_hint": "Noch {amount} bis zum kostenlosen Versand.",
         "volume_hint": "Noch {count} hinzufügen und nur {price} pro Stück zahlen.",
         "checkout": "Zur Kasse",

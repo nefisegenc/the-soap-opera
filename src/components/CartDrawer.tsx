@@ -228,6 +228,7 @@ const CartDrawer = () => {
                                 <span className="text-xs uppercase tracking-[0.2em] text-olive-deep">{t.cart.total}</span>
                                 <span className="font-heading text-2xl text-primary lining-nums">{formatPrice(subtotal + shippingCost)}</span>
                             </div>
+                            <p className="-mt-2 font-body text-xs text-ink-muted">{t.cart.discount_hint}</p>
                             <button
                                 type="button"
                                 onClick={handleCheckout}

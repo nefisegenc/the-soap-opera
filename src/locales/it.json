@@ -56,6 +56,7 @@
         "shipping_free": "Spedizione gratuita",
         "shipping_standard": "Spedizione standard",
         "total": "Totale",
+        "discount_hint": "Hai un codice sconto? Potrai inserirlo nella pagina successiva.",
         "free_shipping_hint": "Aggiungi altri {amount} per la spedizione gratuita.",
         "volume_hint": "Aggiungine altri {count} e paghi {price} l'uno.",
         "checkout": "Procedi al pagamento",

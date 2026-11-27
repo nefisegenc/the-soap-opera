@@ -56,6 +56,7 @@
         "shipping_free": "Gratis verzending",
         "shipping_standard": "Standaardverzending",
         "total": "Totaal",
+        "discount_hint": "Heb je een kortingscode? Die vul je op de volgende pagina in.",
         "free_shipping_hint": "Nog {amount} tot gratis verzending.",
         "volume_hint": "Voeg er nog {count} toe en betaal {price} per stuk.",
         "checkout": "Afrekenen",

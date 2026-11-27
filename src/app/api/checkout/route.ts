@@ -84,6 +84,8 @@ export async function POST(request: Request) {
                 },
             ],
             phone_number_collection: { enabled: true },
+            // Discount codes (e.g. from printed cards) are Stripe promotion codes, entered on the payment page
+            allow_promotion_codes: true,
             success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${origin}/#products`,
         });
