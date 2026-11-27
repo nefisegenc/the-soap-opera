@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { localePath } from '@/lib/i18n';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export default function CheckoutSuccess() {
-    const { t } = useLanguage();
+    const { language, t } = useLanguage();
     const { clearCart } = useCart();
 
     // Stripe only sends customers here after a successful payment
@@ -32,7 +33,7 @@ export default function CheckoutSuccess() {
                     {t.checkout.success_text}
                 </p>
                 <Link
-                    href="/"
+                    href={localePath(language)}
                     className="inline-block px-10 py-4 bg-olive text-foam rounded-full text-xs uppercase tracking-[0.2em] hover:bg-olive-deep transition-colors duration-300"
                 >
                     {t.checkout.back_home}

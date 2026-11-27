@@ -4,11 +4,12 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ShieldCheck, Database, Scale, Share2, UserCheck, Mail } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { localePath } from '@/lib/i18n';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export default function PrivacyPolicy() {
-    const { t } = useLanguage();
+    const { language, t } = useLanguage();
 
     if (!t.privacy) {
         return null; // Prevent rendering if translations aren't loaded
@@ -23,7 +24,7 @@ export default function PrivacyPolicy() {
             <div className="container mx-auto px-6 pt-36 pb-24 max-w-4xl">
                 {/* Back Button */}
                 <Link
-                    href="/"
+                    href={localePath(language)}
                     className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors mb-8 group cursor-pointer relative z-10"
                 >
                     <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />

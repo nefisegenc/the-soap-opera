@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ChevronDown, Lock, Minus, Plus, X } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useLanguage, type Language } from '@/context/LanguageContext';
+import { localePath } from '@/lib/i18n';
 import { MAX_QUANTITY, getNextVolumePrice, getProduct, getUnitAmount } from '@/lib/products';
 import {
     FREE_SHIPPING_THRESHOLD,
@@ -118,7 +119,7 @@ const CartDrawer = () => {
                     <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
                         <p className="font-body text-ink-soft mb-6">{t.cart.empty}</p>
                         <Link
-                            href="/#products"
+                            href={localePath(language, '/#products')}
                             onClick={closeCart}
                             className="px-8 py-3 border border-primary/30 text-primary rounded-full text-xs uppercase tracking-[0.2em] hover:bg-olive hover:border-olive hover:text-foam transition-all duration-300"
                         >

@@ -4,9 +4,10 @@ import React from 'react';
 import Link from 'next/link';
 import { Mail, Instagram, Linkedin } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { localePath } from '@/lib/i18n';
 
 const Footer = () => {
-    const { t } = useLanguage();
+    const { language, t } = useLanguage();
 
     return (
         <footer id="contact" className="bg-olive text-foam py-16">
@@ -24,11 +25,11 @@ const Footer = () => {
                     <div>
                         <h4 className="font-heading text-sm uppercase tracking-widest mb-6">{t.footer.explore}</h4>
                         <ul className="space-y-3">
-                            <li><Link href="/#products" className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.products}</Link></li>
-                            <li><Link href="/#about" className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.about}</Link></li>
-                            <li><Link href="/#sustainability" className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.sustainability}</Link></li>
-                            <li><Link href="/#ritual" className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.ritual}</Link></li>
-                            <li><Link href="/#blog" className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.blog}</Link></li>
+                            <li><Link href={localePath(language, '/#products')} className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.products}</Link></li>
+                            <li><Link href={localePath(language, '/#about')} className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.about}</Link></li>
+                            <li><Link href={localePath(language, '/#sustainability')} className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.sustainability}</Link></li>
+                            <li><Link href={localePath(language, '/#ritual')} className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.ritual}</Link></li>
+                            <li><Link href={localePath(language, '/#blog')} className="text-foam/90 hover:text-foam transition-colors text-sm">{t.footer.blog}</Link></li>
                         </ul>
                     </div>
 
@@ -64,13 +65,13 @@ const Footer = () => {
                         {t.footer.copyright}
                     </p>
                     <div className="flex flex-wrap justify-center md:justify-end gap-x-8 gap-y-2">
-                        <Link href="/privacy" className="text-foam/90 hover:text-foam text-xs transition-colors">
+                        <Link href={localePath(language, '/privacy')} className="text-foam/90 hover:text-foam text-xs transition-colors">
                             {t.footer.privacy}
                         </Link>
-                        <Link href="/cookies" className="text-foam/90 hover:text-foam text-xs transition-colors">
+                        <Link href={localePath(language, '/cookies')} className="text-foam/90 hover:text-foam text-xs transition-colors">
                             {t.footer.cookies}
                         </Link>
-                        <Link href="/kvkk" className="text-foam/90 hover:text-foam text-xs transition-colors">
+                        <Link href={localePath(language, '/kvkk')} className="text-foam/90 hover:text-foam text-xs transition-colors">
                             {t.footer.kvkk}
                         </Link>
                     </div>

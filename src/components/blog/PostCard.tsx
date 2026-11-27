@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { localePath } from '@/lib/i18n';
 import type { PostWithMeta } from '@/lib/blog';
 
 type PostMetaProps = {
@@ -40,9 +41,9 @@ export const PostMeta = ({ post, className = '', showLanguage = false }: PostMet
 
 // Photo card with the title laid over it; a tint keeps the text readable on bright photos
 const PostCard = ({ post }: { post: PostWithMeta }) => {
-    const { t } = useLanguage();
+    const { language, t } = useLanguage();
     return (
-        <Link href={`/blog/${post.slug}`} className="group relative block h-full overflow-hidden rounded-3xl bg-primary">
+        <Link href={localePath(language, `/blog/${post.slug}`)} className="group relative block h-full overflow-hidden rounded-3xl bg-primary">
             <Image
                 src={post.coverImage.src}
                 alt={post.coverImage.alt}

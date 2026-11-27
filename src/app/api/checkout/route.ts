@@ -3,6 +3,7 @@ import Stripe from 'stripe';
 import { CURRENCY, MAX_QUANTITY, getProduct, getUnitAmount } from '@/lib/products';
 import { getShippingCost, isShippingCountry } from '@/lib/shipping';
 import * as translations from '@/locales';
+import { DEFAULT_LANGUAGE } from '@/lib/i18n';
 
 // Site languages; Stripe Checkout opens in the same language
 const CHECKOUT_LOCALES = ['tr', 'en', 'nl', 'de', 'fr', 'es', 'it'] as const;
@@ -86,8 +87,9 @@ export async function POST(request: Request) {
             phone_number_collection: { enabled: true },
             // Discount codes (e.g. from printed cards) are Stripe promotion codes, entered on the payment page
             allow_promotion_codes: true,
-            success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-            cancel_url: `${origin}/#products`,
+            // Back to the site in the shopper's language
+            success_url: `${origin}/${locale ?? DEFAULT_LANGUAGE}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+            cancel_url: `${origin}/${locale ?? DEFAULT_LANGUAGE}#products`,
         });
         return NextResponse.json({ url: session.url });
     } catch (error) {

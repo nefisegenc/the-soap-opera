@@ -7,6 +7,7 @@ import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { localePath } from '@/lib/i18n';
 import type { PostWithMeta } from '@/lib/blog';
 import { QUIET_RITUAL } from '@/lib/products';
 import { PostMeta } from './PostCard';
@@ -35,13 +36,21 @@ const bodyComponents: PortableTextComponents = {
                     {children}
                 </a>
             ) : (
-                <Link href={href} className={linkClass}>
-                    {children}
-                </Link>
+                <SiteLink href={href}>{children}</SiteLink>
             );
         },
     },
 };
+
+// Links to the site inside a post ('/#products') open in the reader's language
+function SiteLink({ href, children }: { href: string; children: React.ReactNode }) {
+    const { language } = useLanguage();
+    return (
+        <Link href={localePath(language, href)} className={linkClass}>
+            {children}
+        </Link>
+    );
+}
 
 const ProductCard = () => {
     const { language, t } = useLanguage();
@@ -78,13 +87,13 @@ const ProductCard = () => {
 };
 
 const BlogArticle = ({ post, morePosts }: { post: PostWithMeta; morePosts: PostWithMeta[] }) => {
-    const { t } = useLanguage();
+    const { language, t } = useLanguage();
 
     return (
         <article className="pt-36 pb-24">
             <header className="container mx-auto px-6 max-w-2xl">
                 <Link
-                    href="/#blog"
+                    href={localePath(language, '/#blog')}
                     className="inline-flex items-center gap-2 text-sm font-body text-ink-muted hover:text-olive transition-colors mb-10 group"
                 >
                     <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />

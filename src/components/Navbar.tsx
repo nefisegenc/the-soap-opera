@@ -6,6 +6,7 @@ import { ChevronDown, Globe, Menu, ShoppingBag, X } from 'lucide-react';
 import Logo from './Logo';
 import { LANGUAGES, useLanguage } from '@/context/LanguageContext';
 import { useCart } from '@/context/CartContext';
+import { localePath } from '@/lib/i18n';
 
 const NAV_LINKS = [
     { href: '/#products', key: 'products' },
@@ -76,7 +77,7 @@ const Navbar = () => {
                     {/* Logo */}
                     <div className="flex-shrink-0">
                         <div className={`${scrolled ? 'scale-[0.35] origin-left -my-8' : 'scale-[0.55] origin-left -my-4'} transition-all duration-300`}>
-                            <Link href="/">
+                            <Link href={localePath(language)}>
                                 <Logo />
                             </Link>
                         </div>
@@ -86,7 +87,7 @@ const Navbar = () => {
                     <div className="flex items-center space-x-10">
                         <div className="hidden md:flex space-x-8 items-center">
                             {NAV_LINKS.map(({ href, key }) => (
-                                <Link key={key} href={href} className="text-xs uppercase tracking-widest font-bold text-primary hover:text-olive transition-colors">
+                                <Link key={key} href={localePath(language, href)} className="text-xs uppercase tracking-widest font-bold text-primary hover:text-olive transition-colors">
                                     {t.navbar[key]}
                                 </Link>
                             ))}
@@ -179,7 +180,7 @@ const Navbar = () => {
                     {NAV_LINKS.map(({ href, key }) => (
                         <li key={key}>
                             <Link
-                                href={href}
+                                href={localePath(language, href)}
                                 onClick={() => setMenuOpen(false)}
                                 className="font-heading text-4xl text-primary hover:text-olive transition-colors"
                             >
