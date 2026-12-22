@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { getPosts } from '@/lib/blog';
-import { DEFAULT_LANGUAGE, LANGUAGES, SITE_URL, isLanguage, localePath, sitemapAlternates } from '@/lib/i18n';
+import { getAllPosts, getVersions, postPath } from '@/lib/blog';
+import { LANGUAGES, SITE_URL, localePath, sitemapAlternates } from '@/lib/i18n';
 
 // Every language version of each page, each one listing the others, plus each post in its own language
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,11 +13,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         })),
     );
 
-    const posts = getPosts().map((post) => ({
-        url: `${SITE_URL}${localePath(isLanguage(post.language) ? post.language : DEFAULT_LANGUAGE, `/blog/${post.slug}`)}`,
+    const posts = getAllPosts().map((post) => ({
+        url: `${SITE_URL}${postPath(post)}`,
         lastModified: post.publishedAt,
         changeFrequency: 'monthly' as const,
         priority: 0.7,
+        alternates: {
+            languages: Object.fromEntries(getVersions(post).map((version) => [version.language, `${SITE_URL}${postPath(version)}`])),
+        },
     }));
 
     return [...pages, ...posts];

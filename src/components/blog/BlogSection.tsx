@@ -2,11 +2,11 @@
 
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import type { PostWithMeta } from '@/lib/blog';
+import type { PostSummary } from '@/lib/blog';
 import PostSlider from './PostSlider';
 
 // Journal section on the home page; each card opens its post at /blog/[slug]
-const BlogSection = ({ posts }: { posts: PostWithMeta[] }) => {
+const BlogSection = ({ posts }: { posts: PostSummary[] }) => {
     const { t } = useLanguage();
     if (posts.length === 0) return null;
 

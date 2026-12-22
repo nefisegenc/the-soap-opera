@@ -3,11 +3,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import type { PostWithMeta } from '@/lib/blog';
+import type { PostSummary } from '@/lib/blog';
 import PostCard from './PostCard';
 
 // Two cards side by side on desktop, one with a peek of the next on phones; swipe or use the arrows
-const PostSlider = ({ posts }: { posts: PostWithMeta[] }) => {
+const PostSlider = ({ posts }: { posts: PostSummary[] }) => {
     const { t } = useLanguage();
     const trackRef = useRef<HTMLUListElement>(null);
     const [canScroll, setCanScroll] = useState({ prev: false, next: false });
@@ -51,7 +51,7 @@ const PostSlider = ({ posts }: { posts: PostWithMeta[] }) => {
                 {posts.map((post) => (
                     <li
                         key={post.slug}
-                        className="snap-start shrink-0 w-[85%] sm:w-[60%] md:w-[calc((100%-1.5rem)/2)] aspect-[4/5] sm:aspect-[4/3]"
+                        className="snap-start shrink-0 w-[85%] sm:w-[60%] md:w-[calc((100%-1.5rem)/2)] aspect-[4/5] lg:aspect-[4/3]"
                     >
                         <PostCard post={post} />
                     </li>

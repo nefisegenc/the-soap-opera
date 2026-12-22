@@ -8,7 +8,7 @@ import { ArrowLeft, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { localePath } from '@/lib/i18n';
-import type { PostWithMeta } from '@/lib/blog';
+import type { PostSummary, PostWithMeta } from '@/lib/blog';
 import { QUIET_RITUAL } from '@/lib/products';
 import { PostMeta } from './PostCard';
 import PostSlider from './PostSlider';
@@ -19,7 +19,7 @@ const bodyComponents: PortableTextComponents = {
     block: {
         normal: ({ children }) => <p className="mb-6">{children}</p>,
         h2: ({ children }) => <h2 className="font-heading text-2xl md:text-3xl font-medium text-primary mt-14 mb-5">{children}</h2>,
-        h3: ({ children }) => <h3 className="font-heading text-xl md:text-2xl font-medium text-primary mt-10 mb-4">{children}</h3>,
+        h3: ({ children }) => <h3 className="font-heading text-xl md:text-2xl font-medium lining-nums text-primary mt-10 mb-4">{children}</h3>,
         blockquote: ({ children }) => (
             <blockquote className="font-heading italic text-2xl text-primary border-l-2 border-olive pl-6 my-10">{children}</blockquote>
         ),
@@ -86,7 +86,7 @@ const ProductCard = () => {
     );
 };
 
-const BlogArticle = ({ post, morePosts }: { post: PostWithMeta; morePosts: PostWithMeta[] }) => {
+const BlogArticle = ({ post, morePosts }: { post: PostWithMeta; morePosts: PostSummary[] }) => {
     const { language, t } = useLanguage();
 
     return (
@@ -109,12 +109,13 @@ const BlogArticle = ({ post, morePosts }: { post: PostWithMeta; morePosts: PostW
             </header>
 
             <div className="container mx-auto px-6 max-w-4xl my-12 md:my-16">
-                <div className="relative aspect-[16/9] rounded-3xl overflow-hidden bg-olive/10">
+                <div className="relative aspect-[16/10] rounded-3xl overflow-hidden bg-olive/10">
                     <Image
                         src={post.coverImage.src}
                         alt={post.coverImage.alt}
                         fill
                         sizes="(min-width: 896px) 848px, 100vw"
+                        style={{ objectPosition: post.coverImage.position }}
                         className="object-cover"
                         priority
                     />

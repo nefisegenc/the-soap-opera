@@ -79,7 +79,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <Sustainability />
       <Rituals />
       <About />
-      <BlogSection posts={getPosts()} />
+      {isLanguage(lang) && <BlogSection posts={getPosts(lang)} />}
       <Footer />
     </main>
   );
