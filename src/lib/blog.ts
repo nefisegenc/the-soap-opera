@@ -16,8 +16,15 @@ export type Post = {
     publishedAt: string;
     // Language the post is written in; the site chrome around it follows the visitor's language
     language: Language;
-    // position is the CSS object-position on the post page, for photos whose subject sits off-center
-    coverImage: { src: string; alt: string; position?: string };
+    coverImage: {
+        src: string;
+        alt: string;
+        // CSS aspect-ratio and object-position on the post page, when a centered 16/10 crop cuts into the picture
+        aspectRatio?: string;
+        position?: string;
+        // Photo for the card, when the cover has words on it that would clash with the card's own title
+        card?: { src: string; position: string };
+    };
     body: PortableTextBlock[];
 };
 

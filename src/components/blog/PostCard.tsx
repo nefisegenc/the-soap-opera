@@ -43,21 +43,23 @@ export const PostMeta = ({ post, className = '', showLanguage = false }: PostMet
 // Tints at both ends keep the text readable on bright photos.
 const PostCard = ({ post }: { post: PostSummary }) => {
     const { language, t } = useLanguage();
+    const { src, alt, card } = post.coverImage;
     return (
         <Link href={localePath(language, `/blog/${post.slug}`)} className="group relative block h-full overflow-hidden rounded-3xl bg-primary">
             <Image
-                src={post.coverImage.src}
-                alt={post.coverImage.alt}
+                src={card?.src ?? src}
+                alt={alt}
                 fill
                 sizes="(min-width: 768px) 560px, 85vw"
-                className="object-cover object-top lg:object-[50%_42%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                style={{ '--card-position': card?.position } as React.CSSProperties}
+                className="object-cover object-top lg:object-[var(--card-position,50%_42%)] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
             <div className="absolute inset-x-0 top-0 h-3/4 bg-gradient-to-b from-primary/80 via-primary/60 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-primary/90 to-transparent" />
             <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8 text-foam">
                 <div>
                     <PostMeta post={post} className="text-foam/90 mb-3" />
-                    <h2 lang={post.language} className="font-heading text-[22px] sm:text-2xl xl:text-3xl font-medium leading-tight">
+                    <h2 lang={post.language} className="font-heading text-xl sm:text-2xl xl:text-3xl font-medium leading-tight">
                         {post.title}
                     </h2>
                 </div>

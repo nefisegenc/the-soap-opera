@@ -25,10 +25,15 @@ const quote = (text: string) => block('blockquote', [text]);
 const li = (text: string) => block('normal', [text], 'number');
 const bullet = (text: string) => block('normal', [text], 'bullet');
 
-// Covers, shared by the language versions of a post.
-// On portrait photos whose subject sits off-center, position centers it in the wide cover on the post page.
+// Covers, shared by the language versions of a post
 const OLIVE_CRATE = { src: '/blog/olive-oil-soap-olive-crate.jpg' };
-const SOAP_BOX = { src: '/assets/quiet-ritual-3.jpg', position: '50% 71%' };
+const THREE_INGREDIENTS = {
+    src: '/blog/fragrance-free-soap-three-ingredients.jpg',
+    aspectRatio: '4/3',
+    position: 'bottom',
+    // The same photo without the words
+    card: { src: '/assets/quiet-ritual-1.jpg', position: '50% 25%' },
+};
 const OLIVE_GROVE = { src: '/blog/olive-oil-soap-heritage.jpg' };
 
 export const POSTS: Post[] = [
@@ -328,7 +333,7 @@ export const POSTS: Post[] = [
             'Op zoek naar parfumvrije zeep? Ontdek waarom sommige mensen kiezen voor zeep zonder toegevoegd parfum en waar je op moet letten bij het kopen.',
         publishedAt: '2026-12-22',
         language: 'nl',
-        coverImage: { ...SOAP_BOX, alt: 'Kartonnen doosje van The Soap Opera op een groen stuk olijfoliezeep' },
+        coverImage: { ...THREE_INGREDIENTS, alt: 'Groen stuk olijfoliezeep op het doosje van The Soap Opera, met de woorden “Three ingredients.”' },
         body: [
             h2('Wat is parfumvrije zeep?'),
             p('Parfumvrije zeep is zeep waaraan geen parfum of geurstoffen zijn toegevoegd om het product een specifieke geur te geven.'),
@@ -375,7 +380,7 @@ export const POSTS: Post[] = [
             'Parfümsüz sabun arıyorsanız, ilave parfüm içermeyen sabunların neden tercih edildiğini ve satın alırken nelere dikkat etmeniz gerektiğini keşfedin.',
         publishedAt: '2026-12-22',
         language: 'tr',
-        coverImage: { ...SOAP_BOX, alt: 'Yeşil zeytinyağı sabununun üzerinde duran The Soap Opera karton kutusu' },
+        coverImage: { ...THREE_INGREDIENTS, alt: 'The Soap Opera kutusunun üzerinde duran yeşil zeytinyağı sabunu ve “Three ingredients.” yazısı' },
         body: [
             h2('Parfümsüz sabun nedir?'),
             p('Parfümsüz sabun, ürüne belirli bir koku vermek amacıyla parfüm veya koku verici maddeler eklenmemiş sabundur.'),
@@ -422,7 +427,7 @@ export const POSTS: Post[] = [
             'Looking for fragrance-free soap? Learn why some people choose soap without added fragrance and what to check when buying.',
         publishedAt: '2026-12-22',
         language: 'en',
-        coverImage: { ...SOAP_BOX, alt: 'Cardboard box of The Soap Opera resting on a green bar of olive oil soap' },
+        coverImage: { ...THREE_INGREDIENTS, alt: 'Green bar of olive oil soap on its box from The Soap Opera, with the words “Three ingredients.”' },
         body: [
             h2('What is fragrance-free soap?'),
             p('Fragrance-free soap is soap made without adding perfume or fragrance ingredients to give the product a particular scent.'),
@@ -469,7 +474,7 @@ export const POSTS: Post[] = [
             'Auf der Suche nach parfümfreier Seife? Erfahren Sie, warum manche Menschen Seife ohne zugesetztes Parfüm wählen und worauf Sie beim Kauf achten sollten.',
         publishedAt: '2026-12-22',
         language: 'de',
-        coverImage: { ...SOAP_BOX, alt: 'Kartonschachtel von The Soap Opera auf einem grünen Stück Olivenölseife' },
+        coverImage: { ...THREE_INGREDIENTS, alt: 'Grünes Stück Olivenölseife auf der Schachtel von The Soap Opera, mit den Worten „Three ingredients.“' },
         body: [
             h2('Was ist parfümfreie Seife?'),
             p('Parfümfreie Seife ist Seife, der weder Parfüm noch Duftstoffe zugesetzt wurden, um dem Produkt einen bestimmten Duft zu geben.'),
@@ -516,7 +521,7 @@ export const POSTS: Post[] = [
             'Vous cherchez un savon sans parfum ? Découvrez pourquoi certaines personnes choisissent un savon sans parfum ajouté et ce qu’il faut vérifier à l’achat.',
         publishedAt: '2026-12-22',
         language: 'fr',
-        coverImage: { ...SOAP_BOX, alt: 'Boîte en carton The Soap Opera posée sur un savon vert à l’huile d’olive' },
+        coverImage: { ...THREE_INGREDIENTS, alt: 'Savon vert à l’huile d’olive posé sur sa boîte The Soap Opera, avec les mots « Three ingredients. »' },
         body: [
             h2('Qu’est-ce qu’un savon sans parfum ?'),
             p('Un savon sans parfum est un savon auquel on n’a ajouté ni parfum ni substances odorantes pour lui donner une odeur particulière.'),
@@ -563,7 +568,7 @@ export const POSTS: Post[] = [
             '¿Buscas un jabón sin perfume? Descubre por qué algunas personas eligen jabón sin perfume añadido y en qué debes fijarte al comprarlo.',
         publishedAt: '2026-12-22',
         language: 'es',
-        coverImage: { ...SOAP_BOX, alt: 'Caja de cartón de The Soap Opera sobre una pastilla verde de jabón de aceite de oliva' },
+        coverImage: { ...THREE_INGREDIENTS, alt: 'Pastilla verde de jabón de aceite de oliva sobre su caja de The Soap Opera, con las palabras «Three ingredients.»' },
         body: [
             h2('¿Qué es el jabón sin perfume?'),
             p('El jabón sin perfume es un jabón al que no se le ha añadido perfume ni sustancias aromáticas para darle un olor determinado.'),
@@ -610,7 +615,7 @@ export const POSTS: Post[] = [
             'Cerchi un sapone senza profumo? Scopri perché alcune persone scelgono un sapone senza profumo aggiunto e a cosa fare attenzione quando lo acquisti.',
         publishedAt: '2026-12-22',
         language: 'it',
-        coverImage: { ...SOAP_BOX, alt: 'Scatola di cartone di The Soap Opera appoggiata su una saponetta verde all’olio d’oliva' },
+        coverImage: { ...THREE_INGREDIENTS, alt: 'Saponetta verde all’olio d’oliva sulla scatola di The Soap Opera, con le parole «Three ingredients.»' },
         body: [
             h2('Che cos’è il sapone senza profumo?'),
             p('Il sapone senza profumo è un sapone a cui non sono stati aggiunti profumi o sostanze odoranti per dargli una fragranza particolare.'),

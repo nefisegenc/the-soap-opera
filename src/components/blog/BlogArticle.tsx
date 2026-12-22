@@ -110,7 +110,10 @@ const BlogArticle = ({ post, morePosts }: { post: PostWithMeta; morePosts: PostS
             </header>
 
             <div className="container mx-auto px-6 max-w-4xl my-12 md:my-16">
-                <div className="relative aspect-[16/10] rounded-3xl overflow-hidden bg-olive/10">
+                <div
+                    className="relative aspect-[16/10] rounded-3xl overflow-hidden bg-olive/10"
+                    style={{ aspectRatio: post.coverImage.aspectRatio }}
+                >
                     <Image
                         src={post.coverImage.src}
                         alt={post.coverImage.alt}
