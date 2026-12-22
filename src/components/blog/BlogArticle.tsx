@@ -58,12 +58,13 @@ const ProductCard = () => {
     const price = new Intl.NumberFormat(language, { style: 'currency', currency: 'EUR' }).format(QUIET_RITUAL.unitAmount / 100);
 
     return (
-        <div className="flex items-center gap-5 sm:gap-8 p-4 sm:p-5 rounded-3xl bg-white/40 border border-olive/15">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-5 sm:gap-8 p-4 sm:p-5 rounded-3xl bg-white/40 border border-olive/15">
             <div className="relative w-24 h-28 sm:w-28 sm:h-32 rounded-2xl overflow-hidden shrink-0">
                 <Image src={QUIET_RITUAL.images[0]} alt={QUIET_RITUAL.name} fill sizes="112px" className="object-cover" />
             </div>
-            <div className="flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div>
+            {/* On phones the button takes its own row: its label is too long to sit beside the photo in most languages */}
+            <div className="contents sm:flex flex-1 items-center justify-between gap-4">
+                <div className="flex-1 sm:flex-initial">
                     <p className="text-[11px] uppercase tracking-[0.2em] text-olive-deep mb-1">{t.products.product_subtitle}</p>
                     <p className="font-heading text-2xl text-primary">{QUIET_RITUAL.name}</p>
                     <p className="font-body text-sm text-ink-muted lining-nums">
@@ -76,7 +77,7 @@ const ProductCard = () => {
                         addItem(QUIET_RITUAL.id);
                         openCart();
                     }}
-                    className="self-start sm:self-auto flex items-center gap-2 px-6 py-3 whitespace-nowrap bg-olive text-foam rounded-full text-xs uppercase tracking-[0.2em] hover:bg-olive-deep transition-colors duration-300"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 whitespace-nowrap bg-olive text-foam rounded-full text-xs uppercase tracking-[0.2em] hover:bg-olive-deep transition-colors duration-300"
                 >
                     <ShoppingBag className="w-4 h-4" />
                     {t.products.add_to_cart}
