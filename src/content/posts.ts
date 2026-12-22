@@ -26,8 +26,8 @@ const li = (text: string) => block('normal', [text], 'number');
 const bullet = (text: string) => block('normal', [text], 'bullet');
 
 // Covers, shared by the language versions of a post.
-// On the portrait product photos, position centers the soap in the wide cover on the post page.
-const SOAP_BAR = { src: '/assets/quiet-ritual-4.jpg', position: '50% 60%' };
+// On portrait photos whose subject sits off-center, position centers it in the wide cover on the post page.
+const OLIVE_CRATE = { src: '/blog/olive-oil-soap-olive-crate.jpg' };
 const SOAP_BOX = { src: '/assets/quiet-ritual-3.jpg', position: '50% 71%' };
 const OLIVE_GROVE = { src: '/blog/olive-oil-soap-heritage.jpg' };
 
@@ -41,7 +41,7 @@ export const POSTS: Post[] = [
             'Ontdek wat olijfoliezeep is, hoe het wordt gemaakt en waarom deze traditionele zeep een eenvoudige keuze is voor je dagelijkse verzorgingsroutine.',
         publishedAt: '2026-12-22',
         language: 'nl',
-        coverImage: { ...SOAP_BAR, alt: 'Groen stuk olijfoliezeep met de naam The Soap Opera in reliëf, in zacht zonlicht' },
+        coverImage: { ...OLIVE_CRATE, alt: 'Doosje van The Soap Opera op vers geplukte olijven in een houten kist' },
         body: [
             h2('Wat is olijfoliezeep?'),
             p('Olijfoliezeep is een traditionele zeep die wordt gemaakt op basis van olijfolie. Al generaties lang wordt olijfolie gebruikt als ingrediënt voor zeep. Het resultaat is een eenvoudig product met een lange geschiedenis en een duidelijke oorsprong.'),
@@ -82,7 +82,7 @@ export const POSTS: Post[] = [
             'Zeytinyağı sabununun ne olduğunu, nasıl üretildiğini ve geleneksel bu sabunun günlük bakım rutininizde neden sade bir seçenek olabileceğini keşfedin.',
         publishedAt: '2026-12-22',
         language: 'tr',
-        coverImage: { ...SOAP_BAR, alt: 'Üzerinde The Soap Opera kabartması olan yeşil zeytinyağı sabunu, yumuşak gün ışığında' },
+        coverImage: { ...OLIVE_CRATE, alt: 'Ahşap bir kasadaki taze zeytinlerin üzerinde duran The Soap Opera kutusu' },
         body: [
             h2('Zeytinyağı sabunu nedir?'),
             p('Zeytinyağı sabunu, temelinde zeytinyağı kullanılan geleneksel bir sabundur. Zeytinyağı nesiller boyunca sabun yapımında kullanılan bitkisel içeriklerden biri olmuştur. Ortaya, uzun bir geçmişe ve belirgin bir geleneğe sahip sade bir ürün çıkar.'),
@@ -123,7 +123,7 @@ export const POSTS: Post[] = [
             'Discover what olive oil soap is, how it is made, and why this traditional soap can be a simple choice for your daily care routine.',
         publishedAt: '2026-12-22',
         language: 'en',
-        coverImage: { ...SOAP_BAR, alt: 'Green bar of olive oil soap embossed with The Soap Opera, in soft sunlight' },
+        coverImage: { ...OLIVE_CRATE, alt: 'Box of The Soap Opera resting on freshly picked olives in a wooden crate' },
         body: [
             h2('What is olive oil soap?'),
             p('Olive oil soap is a traditional soap made using olive oil as a key ingredient. For generations, olive oil has been used in soapmaking. The result is a simple product with a long history and a clear heritage.'),
@@ -164,7 +164,7 @@ export const POSTS: Post[] = [
             'Erfahren Sie, was Olivenölseife ist, wie sie hergestellt wird und warum diese traditionelle Seife eine einfache Wahl für Ihre tägliche Pflege sein kann.',
         publishedAt: '2026-12-22',
         language: 'de',
-        coverImage: { ...SOAP_BAR, alt: 'Grünes Stück Olivenölseife mit dem Schriftzug The Soap Opera im Relief, in sanftem Sonnenlicht' },
+        coverImage: { ...OLIVE_CRATE, alt: 'Schachtel von The Soap Opera auf frisch geernteten Oliven in einer Holzkiste' },
         body: [
             h2('Was ist Olivenölseife?'),
             p('Olivenölseife ist eine traditionelle Seife auf Basis von Olivenöl. Seit Generationen wird Olivenöl zur Herstellung von Seife verwendet. Das Ergebnis ist ein einfaches Produkt mit einer langen Geschichte und einer klaren Herkunft.'),
@@ -205,7 +205,7 @@ export const POSTS: Post[] = [
             'Découvrez ce qu’est le savon à l’huile d’olive, comment il est fabriqué et pourquoi ce savon traditionnel est un choix simple pour vos soins quotidiens.',
         publishedAt: '2026-12-22',
         language: 'fr',
-        coverImage: { ...SOAP_BAR, alt: 'Savon vert à l’huile d’olive avec le nom The Soap Opera en relief, dans une douce lumière' },
+        coverImage: { ...OLIVE_CRATE, alt: 'Boîte The Soap Opera posée sur des olives fraîchement cueillies dans une caisse en bois' },
         body: [
             h2('Qu’est-ce que le savon à l’huile d’olive ?'),
             p('Le savon à l’huile d’olive est un savon traditionnel fabriqué à base d’huile d’olive. Depuis des générations, l’huile d’olive sert à fabriquer du savon. Le résultat est un produit simple, avec une longue histoire et une origine claire.'),
@@ -246,7 +246,7 @@ export const POSTS: Post[] = [
             'Descubre qué es el jabón de aceite de oliva, cómo se elabora y por qué este jabón tradicional puede ser una opción sencilla para tu cuidado diario.',
         publishedAt: '2026-12-22',
         language: 'es',
-        coverImage: { ...SOAP_BAR, alt: 'Pastilla verde de jabón de aceite de oliva con el nombre The Soap Opera en relieve, bajo una luz suave' },
+        coverImage: { ...OLIVE_CRATE, alt: 'Caja de The Soap Opera sobre aceitunas recién cosechadas en un cajón de madera' },
         body: [
             h2('¿Qué es el jabón de aceite de oliva?'),
             p('El jabón de aceite de oliva es un jabón tradicional elaborado a base de aceite de oliva. Desde hace generaciones, el aceite de oliva se utiliza para hacer jabón. El resultado es un producto sencillo, con una larga historia y un origen claro.'),
@@ -287,7 +287,7 @@ export const POSTS: Post[] = [
             'Scopri che cos’è il sapone all’olio d’oliva, come si produce e perché questo sapone tradizionale può essere una scelta semplice per la tua cura quotidiana.',
         publishedAt: '2026-12-22',
         language: 'it',
-        coverImage: { ...SOAP_BAR, alt: 'Saponetta verde all’olio d’oliva con la scritta The Soap Opera in rilievo, in una luce morbida' },
+        coverImage: { ...OLIVE_CRATE, alt: 'Scatola di The Soap Opera su olive appena raccolte in una cassetta di legno' },
         body: [
             h2('Che cos’è il sapone all’olio d’oliva?'),
             p('Il sapone all’olio d’oliva è un sapone tradizionale a base di olio d’oliva. Da generazioni l’olio d’oliva viene utilizzato per fare il sapone. Il risultato è un prodotto semplice, con una lunga storia e un’origine chiara.'),
